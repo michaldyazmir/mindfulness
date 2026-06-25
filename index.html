@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מרחב השקט שלי - מיינדפולנס</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f0f4f8;
+            --text-color: #334e68;
+            --circle-color: #627d98;
+            --card-bg: #ffffff;
+            --accent: #3e8ed0;
+        }
+
+        body {
+            font-family: 'Rubik', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #829ab1;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 30px;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* סקשן הנשימה */
+        .breathe-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 250px;
+        }
+
+        .circle-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 150px;
+            width: 150px;
+            position: relative;
+        }
+
+        .circle {
+            background-color: var(--circle-color);
+            height: 100%;
+            width: 100%;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            transition: transform 3s ease-in-out;
+            opacity: 0.2;
+        }
+
+        .circle-text {
+            position: relative;
+            z-index: 2;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .grow .circle {
+            transform: scale(1.5);
+            opacity: 0.5;
+        }
+
+        .shrink .circle {
+            transform: scale(0.8);
+            opacity: 0.2;
+        }
+
+        /* סקשן קרקוע */
+        .grounding-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .grounding-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            background: var(--bg-color);
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: opacity 0.3s;
+        }
+
+        .grounding-list input[type="checkbox"] {
+            margin-left: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+
+        .grounding-list label {
+            cursor: pointer;
+            flex-grow: 1;
+        }
+
+        .grounding-list input[type="checkbox"]:checked + label {
+            text-decoration: line-through;
+            color: #9fb3c8;
+        }
+        
+        .grounding-list li.checked-item {
+            opacity: 0.6;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>מרחב השקט שלי</h1>
+    <p class="subtitle">קחו רגע לעצמכם. אין כאן לחץ, רק זמן להתאפס.</p>
+
+    <!-- תרגיל נשימה -->
+    <div class="card">
+        <h2>תרגיל נשימה מודעת</h2>
+        <p style="text-align: center; font-size: 0.9rem;">עקבו אחר המעגל וקצב הכיתוב. נשמו דרך האף ונשפו דרך הפה.</p>
+        <div class="breathe-wrapper">
+            <div class="circle-container" id="circle-container">
+                <div class="circle"></div>
+                <div class="circle-text" id="breathe-text">מוכנים?</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- תרגיל קרקוע -->
+    <div class="card">
+        <h2>קרקוע: טכניקת 5-4-3-2-1</h2>
+        <p style="font-size: 0.9rem;">המוח שלנו נוטה לרוץ קדימה או אחורה. התרגיל הזה מחזיר אותנו ל"כאן ועכשיו". סמנו כל שלב אחרי שביצעתם אותו:</p>
+        
+        <ul class="grounding-list">
+            <li>
+                <input type="checkbox" id="step5" onchange="toggleOpacity(this)">
+                <label for="step5">מצאו <strong>5</strong> דברים שאתם יכולים <strong>לראות</strong> סביבכם כעת.</label>
+            </li>
+            <li>
+                <input type="checkbox" id="step4" onchange="toggleOpacity(this)">
+                <label for="step4">מצאו <strong>4</strong> דברים שאתם יכולים <strong>להרגיש/לגעת</strong> בהם.</label>
+            </li>
+            <li>
+                <input type="checkbox" id="step3" onchange="toggleOpacity(this)">
+                <label for="step3">מצאו <strong>3</strong> דברים שאתם יכולים <strong>לשמוע</strong>.</label>
+            </li>
+            <li>
+                <input type="checkbox" id="step2" onchange="toggleOpacity(this)">
+                <label for="step2">מצאו <strong>2</strong> דברים שאתם יכולים <strong>להריח</strong>.</label>
+            </li>
+            <li>
+                <input type="checkbox" id="step1" onchange="toggleOpacity(this)">
+                <label for="step1">מצאו דבר <strong>1</strong> שאתם יכולים <strong>לטעום</strong> (או פשוט שתו שלוח מים).</label>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        // לוגיקת נשימה
+        const container = document.getElementById('circle-container');
+        const text = document.getElementById('breathe-text');
+
+        const totalTime = 7500; // 7.5 שניות מחזור
+        const breatheTime = 3000; // 3 שניות שאיפה
+        const holdTime = 1500; // 1.5 שניות החזקה
+
+        function breathAnimation() {
+            text.innerText = 'שאיפה...';
+            container.className = 'circle-container grow';
+
+            setTimeout(() => {
+                text.innerText = 'להחזיק...';
+
+                setTimeout(() => {
+                    text.innerText = 'נשיפה...';
+                    container.className = 'circle-container shrink';
+                }, holdTime);
+            }, breatheTime);
+        }
+
+        // התחלת האנימציה מיד ולאחר מכן בלולאה
+        breathAnimation();
+        setInterval(breathAnimation, totalTime);
+
+        // לוגיקת קרקוע (שינוי שקיפות הרקע כשמסמנים)
+        function toggleOpacity(checkbox) {
+            const listItem = checkbox.parentElement;
+            if (checkbox.checked) {
+                listItem.classList.add('checked-item');
+            } else {
+                listItem.classList.remove('checked-item');
+            }
+        }
+    </script>
+
+</body>
+</html>
